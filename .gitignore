@@ -1,0 +1,41 @@
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Editor
+.vscode/
+.idea/
+*.iml
+
+# Node
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+.npm/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sensitive (NEVER commit OAuth tokens)
+.openclaw/
+.mcporter/
+chatcut-*.json
+credentials.json
+.mcp.json
+
+# Build
+dist/
+build/
+*.tgz

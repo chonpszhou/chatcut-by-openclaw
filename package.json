@@ -1,0 +1,40 @@
+{
+  "name": "chatcut-by-openclaw",
+  "version": "0.1.0",
+  "description": "用 OpenClaw 操作 ChatCut 的完整教程",
+  "type": "module",
+  "main": "examples/01-list-projects.mjs",
+  "scripts": {
+    "start": "node examples/01-list-projects.mjs",
+    "list": "node examples/01-list-projects.mjs",
+    "read": "node examples/02-read-timeline.mjs",
+    "mg": "node examples/03-create-motion-graphic.mjs",
+    "voice": "python3 examples/04-generate-voice.py",
+    "captions": "python3 examples/05-edit-captions.py",
+    "stock": "node examples/06-stock-search.mjs",
+    "export": "node examples/07-export-video.mjs",
+    "pipeline": "node examples/08-full-pipeline.mjs",
+    "refresh-token": "node scripts/oauth-refresh.mjs"
+  },
+  "keywords": [
+    "openclaw",
+    "chatcut",
+    "mcp",
+    "video",
+    "ai",
+    "motion-graphic",
+    "ai-agent"
+  ],
+  "author": "chonpszhou",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chonpszhou/chatcut-by-openclaw.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
