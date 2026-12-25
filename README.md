@@ -1,187 +1,189 @@
 # 🎬 ChatCut by OpenClaw
 
-> **用 OpenClaw 操作 ChatCut 的完整教程** —— 让 AI 帮你剪辑视频，从调 MCP 到生成 Motion Graphic 全流程实战
+> **A complete tutorial for operating ChatCut with OpenClaw** — Let AI edit your videos, from MCP setup to Motion Graphic generation
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![ChatCut MCP](https://img.shields.io/badge/ChatCut-MCP-blue)](https://chatcut.io)
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-AI%20Agent-green)](https://openclaw.ai)
 [![Tools](https://img.shields.io/badge/Tools-53-orange)](./docs/03-tool-catalog.md)
+[![English](https://img.shields.io/badge/README-English-blue)](./README.en.md)
+[![中文](https://img.shields.io/badge/README-中文-red)](./README.md)
 
 ---
 
-## 🤔 这是什么？
+## 🤔 What is this?
 
-**ChatCut** 是一个 AI 驱动的视频编辑器，**OpenClaw** 是一个 AI Agent 运行时。两者通过 **Model Context Protocol (MCP)** 连接，让 AI 帮你做视频。
+**ChatCut** is an AI-powered video editor. **OpenClaw** is an AI Agent runtime. They connect via **Model Context Protocol (MCP)**, letting AI edit videos for you.
 
-这个项目是**完整实战教程**，从0到1教你：
-- 🛠️ **配置 ChatCut MCP** —— 5 分钟打通 OpenClaw ↔ ChatCut
-- 🤖 **AI Agent 操作视频** —— 53 个工具一网打尽
-- 🎨 **JSX 写 Motion Graphic** —— 直接生成电影级动效
-- 🚨 **避坑指南** —— 把我们踩过的 10+ 坑全告诉你
+This is a **complete hands-on tutorial**, teaching you from zero:
+- 🛠️ **Configure ChatCut MCP** — Connect OpenClaw ↔ ChatCut in 5 minutes
+- 🤖 **AI Agent video editing** — All 53 tools at your fingertips
+- 🎨 **JSX Motion Graphics** — Generate cinematic animations directly
+- 🚨 **Pitfall guide** — All the traps we fell into, so you don't have to
 
-## ⚡ 5 分钟快速开始
+## ⚡ 5-Minute Quick Start
 
-### 1. 安装 OpenClaw
+### 1. Install OpenClaw
 
 ```bash
 # macOS
 brew install openclaw
-# 或从 https://openclaw.ai/download 下载
+# Or download from https://openclaw.ai/download
 ```
 
-### 2. 注册 ChatCut 并配置 MCP
+### 2. Register ChatCut and configure MCP
 
 ```bash
-# 用 OpenClaw 一键添加 ChatCut MCP server
+# Add ChatCut MCP server with one command
 openclaw mcp add chatcut \
   --url https://api.chatcut.io/api/external-mcp/mcp \
   --auth oauth --transport streamable-http
 
-# 登录（会打开浏览器授权）
+# Login (opens browser for authorization)
 openclaw mcp login chatcut
 ```
 
-### 3. 让 AI 帮你列出你的视频项目
+### 3. Let AI list your video projects
 
-在 OpenClaw 对话框里说：
-> "用 chatcut 列一下我的项目"
+In the OpenClaw chat, say:
+> "Use chatcut to list my projects"
 
-OpenClaw 会自动调用 `chatcut.list_projects` 工具，把你的项目列表给你。
+OpenClaw will automatically call `chatcut.list_projects` and show your project list.
 
-🎉 **就这样，你已经接通了 ChatCut！**
+🎉 **That's it — you're connected to ChatCut!**
 
 ---
 
-## 🎯 核心能力
+## 🎯 Core Capabilities
 
-| 类别 | 工具数 | 典型用法 |
+| Category | Tools | Typical Use |
 |---|---|---|
-| 📁 项目管理 | 8 | 创建/复制/删除/恢复项目 |
-| 🎬 时间线编辑 | 7 | 编辑轨道、切割、移动、标记 |
-| 📥 素材导入 | 5 | 本地文件 / URL / S3 预签名 |
-| 🎨 Motion Graphic | 4 | **JSX 直接生成电影级动效** |
-| 🤖 AI 生成 | 5 | 视频/音乐/配音/音效/着色器 |
-| 📝 字幕转录 | 7 | 自动生成字幕 + 去口癖 |
-| 🛒 素材检索 | 2 | 搜 Pexels/Pixabay 公共素材 |
-| 📤 导出 | 2 | h264/vp8/FCP XML/ProRes |
-| 👁️ 预览分析 | 3 | 时间线截图渲染 |
-| ⚙️ 任务跟踪 | 2 | 异步 AI 任务状态 |
+| 📁 Project Management | 8 | Create/copy/delete/restore projects |
+| 🎬 Timeline Editing | 7 | Edit tracks, split, move, mark |
+| 📥 Media Import | 5 | Local files / URLs / S3 presigned |
+| 🎨 Motion Graphic | 4 | **JSX → cinematic animations directly** |
+| 🤖 AI Generation | 5 | Video / music / voice / sound / shader |
+| 📝 Captions/Transcripts | 7 | Auto-generate + filler-word removal |
+| 🛒 Media Search | 2 | Pexels/Pixabay public assets |
+| 📤 Export | 2 | h264/vp8/FCP XML/ProRes |
+| 👁️ Preview & Analysis | 3 | Timeline frame rendering |
+| ⚙️ Task Tracking | 2 | Async AI job status |
 
-**完整工具目录** → [`docs/03-tool-catalog.md`](./docs/03-tool-catalog.md)
+**Full tool catalog** → [`docs/03-tool-catalog.md`](./docs/03-tool-catalog.md)
 
 ---
 
-## 📚 教程文档
+## 📚 Tutorial Docs
 
-| 序号 | 主题 | 你将学到 |
+| # | Topic | What you'll learn |
 |---|---|---|
-| 01 | [快速开始](./docs/01-quickstart.md) | 5 分钟接通 ChatCut MCP |
-| 02 | [MCP 配置详解](./docs/02-mcp-setup.md) | 4 种连接方式 + OAuth 续期 |
-| 03 | [工具目录](./docs/03-tool-catalog.md) | 53 个工具完整清单 |
-| 04 | [踩坑总结](./docs/04-pitfalls.md) | 10+ 真实坑 + 解法 |
-| 05 | [实用配方](./docs/05-recipes.md) | 5 个端到端场景 |
-| 06 | [Motion Graphic 进阶](./docs/06-motion-graphics.md) | JSX 写电影级动效 |
+| 01 | [Quick Start](./docs/01-quickstart.md) | Connect ChatCut MCP in 5 minutes |
+| 02 | [MCP Setup](./docs/02-mcp-setup.md) | 4 connection methods + OAuth refresh |
+| 03 | [Tool Catalog](./docs/03-tool-catalog.md) | All 53 tools in detail |
+| 04 | [Pitfalls](./docs/04-pitfalls.md) | 10+ real bugs + solutions |
+| 05 | [Recipes](./docs/05-recipes.md) | 5 end-to-end scenarios |
+| 06 | [Motion Graphics](./docs/06-motion-graphics.md) | JSX for cinematic animations |
 
 ---
 
-## 🚀 实战示例
+## 🚀 Hands-on Examples
 
 ```bash
 cd examples
 
-# 列出你的项目
+# List your projects
 node 01-list-projects.mjs
 
-# 读时间线
+# Read a timeline
 node 02-read-timeline.mjs
 
-# 用 JSX 生成 Motion Graphic（杀手级场景！）
+# Generate Motion Graphic from JSX (the killer feature!)
 node 03-create-motion-graphic.mjs
 
-# AI 配音
+# AI voice generation
 python 04-generate-voice.py
 
-# 搜公共素材
+# Search public stock media
 node 06-stock-search.mjs "sunset beach"
 
-# 端到端流水线
+# Full end-to-end pipeline
 node 08-full-pipeline.mjs
 ```
 
 ---
 
-## 🌟 杀手级场景
+## 🌟 Killer Scenarios
 
-### 场景 1: 一句话生成电影片头
+### Scenario 1: One-sentence Cinematic Title
 
-> "用 ChatCut 给我做一个 5 秒的电影片头，黑色背景配流光金色文字"
+> "Make me a 5-second cinematic title with black background and flowing gold text"
 
-AI 会自动：
-1. 创建项目
-2. 用 JSX 写一个流光文字的 Motion Graphic
-3. 放到时间线
-4. 导出预览
+AI will automatically:
+1. Create project
+2. Write JSX for flowing-gold-text Motion Graphic
+3. Place on timeline
+4. Export preview
 
-### 场景 2: 口播视频自动清理
+### Scenario 2: Auto-clean Talking-Head Video
 
-> "把这个 60 分钟的访谈口播自动清掉'嗯''啊'然后压缩静音"
+> "Auto-remove all 'um' and 'uh' from this 60-minute interview, then compress silences"
 
-AI 会自动：
-1. 上传视频
-2. 调用 `clean_script` 去除填充词
-3. 压缩静音间隔
-4. 重新生成字幕
-5. 导出
+AI will automatically:
+1. Upload video
+2. Call `clean_script` to remove fillers
+3. Compress silent gaps
+4. Regenerate captions
+5. Export
 
-### 场景 3: 一键 B-Roll 替换
+### Scenario 3: One-click B-Roll Insertion
 
-> "在我的'碳中和宣传片'里加 5 段光伏板、风车、森林的 B-Roll"
+> "Add 5 B-roll clips of solar panels, windmills, and forests to my 'Carbon Neutral Promo'"
 
-AI 会自动：
-1. 在 stock media 搜光伏板/风车/森林
-2. 下载到素材池
-3. 在时间线上的 VO 之间插入
-4. 自动调整时长
-5. 导出
-
----
-
-## 🛡️ 安全 & 隐私
-
-- **不要把 OAuth token 提交到 Git** —— `.gitignore` 已默认忽略 `.openclaw/` 和 `chatcut-*.json`
-- **最小权限原则** —— OpenClaw 只通过 MCP 暴露必要的工具
-- **本地优先** —— 所有视频处理在 ChatCut 云端，token 只用于鉴权
+AI will automatically:
+1. Search stock media for solar/wind/forest
+2. Download to media pool
+3. Insert between VO segments on timeline
+4. Auto-adjust durations
+5. Export
 
 ---
 
-## 🤝 贡献
+## 🛡️ Security & Privacy
 
-欢迎 PR！特别是：
-- 新的示例场景
-- 更多踩坑案例
-- 翻译（English / 日本語 / Español）
-- Bug 修复
-
-请先开 Issue 讨论大改动。
+- **Never commit OAuth tokens** — `.gitignore` already excludes `.openclaw/` and `chatcut-*.json`
+- **Least-privilege principle** — OpenClaw only exposes necessary tools via MCP
+- **Local-first** — All video processing happens on ChatCut cloud; tokens only for auth
 
 ---
 
-## 📄 许可证
+## 🤝 Contributing
+
+PRs welcome! Especially:
+- New example scenarios
+- More pitfall cases
+- Translations (English / Japanese / Spanish)
+- Bug fixes
+
+Please open an Issue first for big changes.
+
+---
+
+## 📄 License
 
 MIT © 2026 chonpszhou
 
 ---
 
-## 🙏 致谢
+## 🙏 Acknowledgments
 
-- [ChatCut](https://chatcut.io) - AI 视频编辑器
-- [OpenClaw](https://openclaw.ai) - AI Agent 运行时
-- [Model Context Protocol](https://modelcontextprotocol.io) - MCP 协议
+- [ChatCut](https://chatcut.io) — AI video editor
+- [OpenClaw](https://openclaw.ai) — AI Agent runtime
+- [Model Context Protocol](https://modelcontextprotocol.io) — MCP standard
 
 ---
 
 ## ⭐ Star History
 
-如果这个项目帮你少踩了坑，欢迎点 Star ⭐ —— 这是持续更新的最大动力！
+If this project helped you dodge some pitfalls, please Star ⭐ — it fuels future updates!
 
 ![Star](https://img.shields.io/github/stars/chonpszhou/chatcut-by-openclaw?style=social)
